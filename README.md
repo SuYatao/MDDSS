@@ -89,7 +89,7 @@ The first command schedules 5 MDDSS runs and the second schedules 35 ablation an
 The original MoCo pretraining configuration uses batch size 2. MDDSS uses 1.
 New runs go to `outputs/reproduction/`. Keep `outputs/formal/` for historical evidence.
 
-## 4. Statistics and figures
+## 4. Statistics
 
 After all 75 runs finish, compute statistics on the new results.
 
@@ -107,14 +107,3 @@ Wilcoxon signed-rank tests. Holm adjustment is computed separately per metric.
 The four leave-one-module-out tests appear under `leave_one_out_holm`. The larger
 family of seven ablation comparisons appears under `holm_p`. Tissue distances use
 finite values within each fold and report the number of valid observations.
-
-```bash
-python scripts/figures/draw_horizontal_dice_comparison.py
-python scripts/figures/draw_fold3_segmentation_comparison.py
-```
-
-Figure 5 uses the included nine-method summary CSV. Figure 6 requires local
-`assets/figures/fold3_sub041_comparison_tiles.npz`, which is excluded from the
-source-only package. Both scripts need appropriate fonts and write to
-`outputs/reproduction/figures/`. These commands redraw saved figure inputs.
-They do not produce new subject predictions.
