@@ -83,8 +83,7 @@ python -m experiments.parallel_runner --config configs/runtime/parallel_innovati
 python -m experiments.parallel_runner --config configs/runtime/parallel_innovation1_formal_ablation_comparison.json
 ```
 
-The first command schedules 5 MDDSS runs and the second schedules 35 ablation and
-35 comparison runs. The original MoCo pretraining configuration uses batch size 2. MDDSS uses 1.
+The first command schedules 5 MDDSS runs and the second schedules 35 ablation and 35 comparison runs.
 
 ## 4. Statistics
 
