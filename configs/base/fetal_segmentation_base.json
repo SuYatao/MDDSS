@@ -1,0 +1,20 @@
+{
+  "_comment": "Shared segmentation protocol for FeTA five-fold evaluation.",
+  "_include": [
+    "../fetal_brain_segmentation_config.json",
+    "../data/feta_crl_data.json"
+  ],
+  "segmentation": {
+    "model_name": "proposed"
+  },
+  "evaluation": {
+    "save_predictions": true,
+    "surface_metrics": true,
+    "boundary_tolerance_mm": 1.0,
+    "max_visualizations": 5
+  },
+  "experiment": {
+    "active": "innovation1",
+    "ablations": []
+  }
+}

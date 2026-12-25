@@ -1,0 +1,24 @@
+{
+  "_comment": "Train all five complete MDDSS folds before running ablations.",
+  "execution": {
+    "max_parallel_experiments": 1,
+    "gpu_ids": [
+      0
+    ],
+    "allow_gpu_sharing": false,
+    "data_loader_workers_per_experiment": 4,
+    "cpu_threads_per_experiment": 4,
+    "skip_completed": true
+  },
+  "output_root": "outputs/reproduction",
+  "scheduler_log_dir": "outputs/parallel/innovation1_final_cv",
+  "jobs": [
+    {
+      "plan": "configs/experiments/innovation1_final_5fold.json",
+      "run_ids": "*",
+      "seeds": [
+        42
+      ]
+    }
+  ]
+}

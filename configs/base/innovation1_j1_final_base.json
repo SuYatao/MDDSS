@@ -1,0 +1,90 @@
+{
+  "_comment": "Frozen final configuration for innovation 1. Parameters were selected from innovation1_full_tuning_v2 using validation data only (best group: J1). Do not tune these values on test data.",
+  "_include": [
+    "pretrain_mdm_base.json"
+  ],
+  "experiment": {
+    "active": "innovation1",
+    "ablations": []
+  },
+  "training": {
+    "epochs": 100,
+    "warmup_epochs": 20,
+    "batch_size": 1,
+    "lr": 0.0001,
+    "mask_curriculum": {
+      "enabled": true,
+      "start_ratio": 0.35,
+      "end_ratio": 0.65,
+      "ramp_fraction": 0.7,
+      "schedule": "cosine",
+      "tissue_guided": true,
+      "tissue_guidance_strength": 0.75,
+      "rarity_power": 0.5
+    }
+  },
+  "loss": {
+    "recon_weight": 0.5,
+    "warp_weight": 0.5,
+    "smooth_weight": 0.25,
+    "gestational_age_conditioning": {
+      "enabled": true,
+      "hidden_dim": 16,
+      "early_deform_bias": 0.35
+    },
+    "multi_tissue_adaptive_regularization": {
+      "enabled": true,
+      "tissue_weights": [
+        1.0,
+        0.8,
+        1.2,
+        1.1,
+        0.9,
+        1.3,
+        1.0
+      ],
+      "background_weight": 1.0,
+      "boundary_weight": 1.5
+    }
+  },
+  "innovation1": {
+    "trusted_deformation_augmentation": {
+      "enabled": true,
+      "probability": 0.5,
+      "flow_scale_min": 0.2,
+      "flow_scale_max": 0.65,
+      "max_displacement_voxels": 4.0,
+      "tissue_max_mean_displacement_voxels": [
+        3.5,
+        2.5,
+        3.0,
+        2.5,
+        2.5,
+        3.0,
+        2.5
+      ],
+      "max_fold_fraction": 0.01,
+      "max_ncc_drop": 0.05,
+      "minimum_confidence": 0.5
+    }
+  },
+  "data_augmentation": {
+    "random_elastic": {
+      "enabled": false,
+      "probability": 0.5,
+      "max_displacement_voxels": 3.0,
+      "control_grid_size": 4,
+      "smooth_steps": 2
+    }
+  },
+  "segmentation_training": {
+    "epochs": 100,
+    "batch_size": 1,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "ce_weight": 1.0,
+    "dice_weight": 1.0,
+    "auxiliary_weight": 0.3,
+    "amp": false
+  }
+}

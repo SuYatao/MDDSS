@@ -1,0 +1,14 @@
+{
+  "_comment": "FeTA 2.4 and CRL 2017v3 deterministic offline preprocessing configuration.",
+  "input_root": "data/feta_2.4_raw",
+  "output_root": "data/feta_2.4_preprocessed",
+  "atlas_input_root": "CRL_FetalBrainAtlas_2017v3",
+  "atlas_output_root": "data/CRL_FetalBrainAtlas_2017v3_preprocessed",
+  "orientation": "RAS",
+  "spacing": [0.5, 0.5, 0.5],
+  "crop_margin_mm": 0.0,
+  "default_age": 28.0,
+  "repair_label_grid": false,
+  "overwrite": false,
+  "subjects": []
+}

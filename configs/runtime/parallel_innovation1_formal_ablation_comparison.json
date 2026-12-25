@@ -1,0 +1,31 @@
+{
+  "_comment": "One-command formal 5-fold ablation and comparison. Existing full-method folds are referenced read-only and are not retrained. Keep max_parallel_experiments=1 on one GPU.",
+  "execution": {
+    "max_parallel_experiments": 1,
+    "gpu_ids": [
+      0
+    ],
+    "allow_gpu_sharing": false,
+    "data_loader_workers_per_experiment": 4,
+    "cpu_threads_per_experiment": 4,
+    "skip_completed": true
+  },
+  "output_root": "outputs/reproduction",
+  "scheduler_log_dir": "outputs/parallel/innovation1_formal_ablation_comparison",
+  "jobs": [
+    {
+      "plan": "configs/experiments/innovation1_formal_5fold_ablation.json",
+      "run_ids": "*",
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "plan": "configs/experiments/innovation1_formal_5fold_comparison.json",
+      "run_ids": "*",
+      "seeds": [
+        42
+      ]
+    }
+  ]
+}

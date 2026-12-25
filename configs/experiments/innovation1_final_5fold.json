@@ -1,0 +1,55 @@
+{
+  "study_name": "innovation1_final_5fold",
+  "title": "主创新点一J1最优参数正式5折交叉验证",
+  "stage": "pretrain_then_segmentation",
+  "evaluation_mode": "train_and_test",
+  "base_config": "../base/innovation1_j1_final_base.json",
+  "seeds": [
+    42
+  ],
+  "shared_overrides": {
+    "data.split.mode": "kfold",
+    "data.split.seed": 42,
+    "data.split.regenerate": false,
+    "data.split.kfold.n_splits": 5,
+    "data.split.kfold.validation_fold_offset": 1,
+    "data.split.kfold.path": "data/splits/feta_kfold_k{n_splits}_fold{fold}.json"
+  },
+  "runs": [
+    {
+      "id": "i1_final_5fold_fold1",
+      "name": "完整主创新点一J1参数（5折-第1折）",
+      "overrides": {
+        "data.split.kfold.fold": 1
+      }
+    },
+    {
+      "id": "i1_final_5fold_fold2",
+      "name": "完整主创新点一J1参数（5折-第2折）",
+      "overrides": {
+        "data.split.kfold.fold": 2
+      }
+    },
+    {
+      "id": "i1_final_5fold_fold3",
+      "name": "完整主创新点一J1参数（5折-第3折）",
+      "overrides": {
+        "data.split.kfold.fold": 3
+      }
+    },
+    {
+      "id": "i1_final_5fold_fold4",
+      "name": "完整主创新点一J1参数（5折-第4折）",
+      "overrides": {
+        "data.split.kfold.fold": 4
+      }
+    },
+    {
+      "id": "i1_final_5fold_fold5",
+      "name": "完整主创新点一J1参数（5折-第5折）",
+      "overrides": {
+        "data.split.kfold.fold": 5
+      }
+    }
+  ]
+}

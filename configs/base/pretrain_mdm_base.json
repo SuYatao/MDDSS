@@ -1,0 +1,74 @@
+{
+  "_comment": "Stable base for all self-supervised comparisons; plans apply only small overrides.",
+  "_include": [
+    "../pretrain_mdm_config.json",
+    "../data/feta_crl_data.json"
+  ],
+  "pretraining": {
+    "method": "mdm",
+    "method_options": [
+      "mdm",
+      "autoencoder3d",
+      "mae3d",
+      "simmim3d",
+      "moco3d",
+      "models_genesis",
+      "transvw"
+    ],
+    "moco3d": {
+      "mode": "official_source_lightweight",
+      "repository": "moco-v3-3d-main",
+      "projection_dim": 128,
+      "mlp_dim": 512,
+      "momentum": 0.99,
+      "momentum_cosine": true,
+      "temperature": 1.0,
+      "crop_min": 0.5,
+      "augmentation_probability": 0.5
+    }
+  },
+  "data": {
+    "mask_path": "",
+    "label_policy": "self_supervised_pretraining_does_not_load_manual_labels"
+  },
+  "experiment": {
+    "active": "innovation1",
+    "ablations": []
+  },
+  "third_party": {
+    "models_genesis": {
+      "mode": "official_source_lightweight",
+      "repository": "ModelsGenesis-master",
+      "flip_rate": 0.4,
+      "local_rate": 0.5,
+      "nonlinear_rate": 0.9,
+      "paint_rate": 0.9,
+      "outpaint_rate": 0.8,
+      "shuffle_blocks": 8,
+      "bezier_samples": 4096
+    },
+    "transvw": {
+      "mode": "official_source_lightweight",
+      "repository": "TransVW-master",
+      "num_visual_words": 8,
+      "visual_word_grid": [
+        2,
+        2,
+        2
+      ],
+      "output_size": [
+        64,
+        64,
+        32
+      ],
+      "crop_sizes": [
+        32,
+        40,
+        48
+      ],
+      "apply_elastic": true,
+      "lambda_rec": 1.0,
+      "lambda_cls": 0.01
+    }
+  }
+}

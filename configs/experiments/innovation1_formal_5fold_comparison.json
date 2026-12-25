@@ -1,0 +1,500 @@
+{
+  "study_name": "innovation1_formal_5fold_comparison",
+  "title": "主创新点一不同自监督预训练方法正式5折对比实验",
+  "stage": "pretrain_then_segmentation",
+  "evaluation_mode": "train_and_test",
+  "base_config": "../base/innovation1_j1_final_base.json",
+  "seeds": [
+    42
+  ],
+  "shared_overrides": {
+    "data.split.mode": "kfold",
+    "data.split.seed": 42,
+    "data.split.regenerate": false,
+    "data.split.kfold.n_splits": 5,
+    "data.split.kfold.validation_fold_offset": 1,
+    "data.split.kfold.path": "data/splits/feta_kfold_k{n_splits}_fold{fold}.json"
+  },
+  "runs": [
+    {
+      "id": "cmp_random_fold1",
+      "report_group": "random_init",
+      "name": "随机初始化",
+      "skip_pretraining": true,
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_random_fold2",
+      "report_group": "random_init",
+      "name": "随机初始化",
+      "skip_pretraining": true,
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_random_fold3",
+      "report_group": "random_init",
+      "name": "随机初始化",
+      "skip_pretraining": true,
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_random_fold4",
+      "report_group": "random_init",
+      "name": "随机初始化",
+      "skip_pretraining": true,
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_random_fold5",
+      "report_group": "random_init",
+      "name": "随机初始化",
+      "skip_pretraining": true,
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_ae_fold1",
+      "report_group": "autoencoder3d",
+      "name": "3D Autoencoder",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "autoencoder3d",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_ae_fold2",
+      "report_group": "autoencoder3d",
+      "name": "3D Autoencoder",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "autoencoder3d",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_ae_fold3",
+      "report_group": "autoencoder3d",
+      "name": "3D Autoencoder",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "autoencoder3d",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_ae_fold4",
+      "report_group": "autoencoder3d",
+      "name": "3D Autoencoder",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "autoencoder3d",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_ae_fold5",
+      "report_group": "autoencoder3d",
+      "name": "3D Autoencoder",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "autoencoder3d",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_mae_fold1",
+      "report_group": "mae3d",
+      "name": "3D MAE",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "mae3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_mae_fold2",
+      "report_group": "mae3d",
+      "name": "3D MAE",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "mae3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_mae_fold3",
+      "report_group": "mae3d",
+      "name": "3D MAE",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "mae3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_mae_fold4",
+      "report_group": "mae3d",
+      "name": "3D MAE",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "mae3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_mae_fold5",
+      "report_group": "mae3d",
+      "name": "3D MAE",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "mae3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_simmim_fold1",
+      "report_group": "simmim3d",
+      "name": "3D SimMIM",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "simmim3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_simmim_fold2",
+      "report_group": "simmim3d",
+      "name": "3D SimMIM",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "simmim3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_simmim_fold3",
+      "report_group": "simmim3d",
+      "name": "3D SimMIM",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "simmim3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_simmim_fold4",
+      "report_group": "simmim3d",
+      "name": "3D SimMIM",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "simmim3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_simmim_fold5",
+      "report_group": "simmim3d",
+      "name": "3D SimMIM",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "simmim3d",
+        "model.mask_ratio": 0.65,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_moco_official_lw_fold1",
+      "report_group": "moco3d_official_lightweight",
+      "name": "3D MoCo v3（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "moco3d",
+        "training.batch_size": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_moco_official_lw_fold2",
+      "report_group": "moco3d_official_lightweight",
+      "name": "3D MoCo v3（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "moco3d",
+        "training.batch_size": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_moco_official_lw_fold3",
+      "report_group": "moco3d_official_lightweight",
+      "name": "3D MoCo v3（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "moco3d",
+        "training.batch_size": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_moco_official_lw_fold4",
+      "report_group": "moco3d_official_lightweight",
+      "name": "3D MoCo v3（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "moco3d",
+        "training.batch_size": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_moco_official_lw_fold5",
+      "report_group": "moco3d_official_lightweight",
+      "name": "3D MoCo v3（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "moco3d",
+        "training.batch_size": 2,
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_genesis_official_lw_fold1",
+      "report_group": "models_genesis_official_lightweight",
+      "name": "Models Genesis（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "models_genesis",
+        "third_party.models_genesis.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_genesis_official_lw_fold2",
+      "report_group": "models_genesis_official_lightweight",
+      "name": "Models Genesis（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "models_genesis",
+        "third_party.models_genesis.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_genesis_official_lw_fold3",
+      "report_group": "models_genesis_official_lightweight",
+      "name": "Models Genesis（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "models_genesis",
+        "third_party.models_genesis.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_genesis_official_lw_fold4",
+      "report_group": "models_genesis_official_lightweight",
+      "name": "Models Genesis（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "models_genesis",
+        "third_party.models_genesis.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_genesis_official_lw_fold5",
+      "report_group": "models_genesis_official_lightweight",
+      "name": "Models Genesis（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "models_genesis",
+        "third_party.models_genesis.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_transvw_official_lw_fold1",
+      "report_group": "transvw_official_lightweight",
+      "name": "TransVW（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "pretraining.method": "transvw",
+        "third_party.transvw.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_transvw_official_lw_fold2",
+      "report_group": "transvw_official_lightweight",
+      "name": "TransVW（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "pretraining.method": "transvw",
+        "third_party.transvw.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_transvw_official_lw_fold3",
+      "report_group": "transvw_official_lightweight",
+      "name": "TransVW（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "pretraining.method": "transvw",
+        "third_party.transvw.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_transvw_official_lw_fold4",
+      "report_group": "transvw_official_lightweight",
+      "name": "TransVW（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "pretraining.method": "transvw",
+        "third_party.transvw.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_transvw_official_lw_fold5",
+      "report_group": "transvw_official_lightweight",
+      "name": "TransVW（官方源码轻量适配）",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "pretraining.method": "transvw",
+        "third_party.transvw.mode": "official_source_lightweight",
+        "experiment.active": "baseline"
+      }
+    },
+    {
+      "id": "cmp_baseline_mdm_fold1",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_baseline_fold1_seed42"
+    },
+    {
+      "id": "cmp_baseline_mdm_fold2",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_baseline_fold2_seed42"
+    },
+    {
+      "id": "cmp_baseline_mdm_fold3",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_baseline_fold3_seed42"
+    },
+    {
+      "id": "cmp_baseline_mdm_fold4",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_baseline_fold4_seed42"
+    },
+    {
+      "id": "cmp_baseline_mdm_fold5",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_baseline_fold5_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abc_fold1",
+      "report_group": "mdm_dynamic_abc",
+      "name": "本文动态MDM（A+B+C）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_no_trusted_aug_fold1_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abc_fold2",
+      "report_group": "mdm_dynamic_abc",
+      "name": "本文动态MDM（A+B+C）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_no_trusted_aug_fold2_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abc_fold3",
+      "report_group": "mdm_dynamic_abc",
+      "name": "本文动态MDM（A+B+C）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_no_trusted_aug_fold3_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abc_fold4",
+      "report_group": "mdm_dynamic_abc",
+      "name": "本文动态MDM（A+B+C）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_no_trusted_aug_fold4_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abc_fold5",
+      "report_group": "mdm_dynamic_abc",
+      "name": "本文动态MDM（A+B+C）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_formal_5fold_ablation/i1_ablation_no_trusted_aug_fold5_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abcd_fold1",
+      "report_group": "mdm_dynamic_abcd",
+      "name": "本文完整方法（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold1_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abcd_fold2",
+      "report_group": "mdm_dynamic_abcd",
+      "name": "本文完整方法（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold2_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abcd_fold3",
+      "report_group": "mdm_dynamic_abcd",
+      "name": "本文完整方法（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold3_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abcd_fold4",
+      "report_group": "mdm_dynamic_abcd",
+      "name": "本文完整方法（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold4_seed42"
+    },
+    {
+      "id": "cmp_dynamic_abcd_fold5",
+      "report_group": "mdm_dynamic_abcd",
+      "name": "本文完整方法（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold5_seed42"
+    }
+  ]
+}

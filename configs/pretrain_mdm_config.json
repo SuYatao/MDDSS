@@ -1,0 +1,149 @@
+{
+  "_comment": "MDM self-supervised pretraining configuration.",
+  "model": {
+    "model_type": "unet",
+    "unet_channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "input_size": 64,
+    "mask_ratio": 0.6,
+    "norm_pix_loss": true
+  },
+  "data": {
+    "data_path": "data/feta_2.4_preprocessed/manifests/mri_list.txt",
+    "input_preprocessed": true,
+    "mask_path": "",
+    "gestational_age_path": "data/feta_2.4_preprocessed/manifests/gestational_age.txt",
+    "atlas_dir": "data/CRL_FetalBrainAtlas_2017v3_preprocessed",
+    "atlas_preprocessed": true,
+    "atlas_min_age": 21,
+    "atlas_max_age": 38,
+    "atlas_interpolation": true,
+    "crl_tissue_prior": true,
+    "prob_atlas_path": "",
+    "tissue_atlas_paths": [],
+    "num_workers": 0,
+    "split": {
+      "seed": 42,
+      "subject_regex": "sub-([^_\\\\/]+)",
+      "regenerate": false,
+      "kfold": {
+        "n_splits": 5,
+        "fold": 1,
+        "validation_fold_offset": 1,
+        "path": "data/splits/feta_kfold_k{n_splits}_fold{fold}.json"
+      },
+      "mode": "kfold"
+    }
+  },
+  "training": {
+    "epochs": 100,
+    "warmup_epochs": 20,
+    "batch_size": 1,
+    "optimizer": "adamw",
+    "lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.05,
+    "ada_beta2": 0.95,
+    "clip_grad": 3.0,
+    "amp": false,
+    "mask_curriculum": {
+      "enabled": true,
+      "start_ratio": 0.35,
+      "end_ratio": 0.65,
+      "ramp_fraction": 0.7,
+      "schedule": "cosine",
+      "tissue_guided": true,
+      "tissue_guidance_strength": 0.75,
+      "rarity_power": 0.5
+    }
+  },
+  "loss": {
+    "recon_weight": 0.5,
+    "warp_weight": 0.5,
+    "smooth_weight": 0.25,
+    "gestational_age_conditioning": {
+      "enabled": true,
+      "min_age": 20.0,
+      "max_age": 40.0,
+      "default_age": 28.0,
+      "hidden_dim": 16,
+      "early_deform_bias": 0.35
+    },
+    "atlas_adaptive_regularization": {
+      "enabled": false,
+      "core_weight": 0.5,
+      "boundary_weight": 1.5
+    },
+    "multi_tissue_adaptive_regularization": {
+      "enabled": true,
+      "tissue_weights": [
+        1.0,
+        0.8,
+        1.2,
+        1.1,
+        0.9,
+        1.3,
+        1.0
+      ],
+      "background_weight": 1.0,
+      "boundary_weight": 1.5
+    }
+  },
+  "innovation1": {
+    "trusted_deformation_augmentation": {
+      "enabled": true,
+      "probability": 0.5,
+      "flow_scale_min": 0.2,
+      "flow_scale_max": 0.65,
+      "mdm_mask_ratio": 0.5,
+      "atlas_min_age": 21.0,
+      "atlas_max_age": 38.0,
+      "age_sigma_weeks": 1.0,
+      "minimum_age_score": 0.35,
+      "max_displacement_voxels": 4.0,
+      "tissue_max_mean_displacement_voxels": [
+        3.5,
+        2.5,
+        3.0,
+        2.5,
+        2.5,
+        3.0,
+        2.5
+      ],
+      "max_fold_fraction": 0.01,
+      "max_ncc_drop": 0.05,
+      "minimum_confidence": 0.5
+    }
+  },
+  "runtime": {
+    "parallel": {
+      "enabled": false,
+      "data_loader_workers": 0,
+      "prefetch_factor": 2,
+      "persistent_workers": true,
+      "pin_memory": true,
+      "cpu_threads": 0,
+      "interop_threads": 0
+    }
+  },
+  "output": {
+    "output_dir": "./outputs",
+    "log_dir": "./logs",
+    "experiment_name": "",
+    "auto_subdir": true,
+    "save_freq": 20,
+    "print_freq": 50
+  },
+  "experiment": {
+    "active": "innovation1",
+    "ablations": []
+  },
+  "misc": {
+    "resume": "",
+    "seed": 42
+  }
+}

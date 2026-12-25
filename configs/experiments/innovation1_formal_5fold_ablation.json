@@ -1,0 +1,505 @@
+{
+  "study_name": "innovation1_formal_5fold_ablation",
+  "title": "主创新点一四模块正式5折消融实验",
+  "stage": "pretrain_then_segmentation",
+  "evaluation_mode": "train_and_test",
+  "base_config": "../base/innovation1_j1_final_base.json",
+  "seeds": [
+    42
+  ],
+  "shared_overrides": {
+    "data.split.mode": "kfold",
+    "data.split.seed": 42,
+    "data.split.regenerate": false,
+    "data.split.kfold.n_splits": 5,
+    "data.split.kfold.validation_fold_offset": 1,
+    "data.split.kfold.path": "data/splits/feta_kfold_k{n_splits}_fold{fold}.json"
+  },
+  "runs": [
+    {
+      "id": "i1_ablation_baseline_fold1",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "baseline",
+        "experiment.ablations": []
+      }
+    },
+    {
+      "id": "i1_ablation_baseline_fold2",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "baseline",
+        "experiment.ablations": []
+      }
+    },
+    {
+      "id": "i1_ablation_baseline_fold3",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "baseline",
+        "experiment.ablations": []
+      }
+    },
+    {
+      "id": "i1_ablation_baseline_fold4",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "baseline",
+        "experiment.ablations": []
+      }
+    },
+    {
+      "id": "i1_ablation_baseline_fold5",
+      "report_group": "mdm_baseline",
+      "name": "基础MDM",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "baseline",
+        "experiment.ablations": []
+      }
+    },
+    {
+      "id": "i1_ablation_only_a_fold1",
+      "report_group": "only_a",
+      "name": "基础MDM+A（仅孕周调制）",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg",
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_only_a_fold2",
+      "report_group": "only_a",
+      "name": "基础MDM+A（仅孕周调制）",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg",
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_only_a_fold3",
+      "report_group": "only_a",
+      "name": "基础MDM+A（仅孕周调制）",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg",
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_only_a_fold4",
+      "report_group": "only_a",
+      "name": "基础MDM+A（仅孕周调制）",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg",
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_only_a_fold5",
+      "report_group": "only_a",
+      "name": "基础MDM+A（仅孕周调制）",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg",
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_a_b_fold1",
+      "report_group": "a_b",
+      "name": "基础MDM+A+B",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_a_b_fold2",
+      "report_group": "a_b",
+      "name": "基础MDM+A+B",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_a_b_fold3",
+      "report_group": "a_b",
+      "name": "基础MDM+A+B",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_a_b_fold4",
+      "report_group": "a_b",
+      "name": "基础MDM+A+B",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_a_b_fold5",
+      "report_group": "a_b",
+      "name": "基础MDM+A+B",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum",
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_ga_fold1",
+      "report_group": "no_ga",
+      "name": "去除孕周自适应双分支权重调制",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_ga"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_ga_fold2",
+      "report_group": "no_ga",
+      "name": "去除孕周自适应双分支权重调制",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_ga"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_ga_fold3",
+      "report_group": "no_ga",
+      "name": "去除孕周自适应双分支权重调制",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_ga"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_ga_fold4",
+      "report_group": "no_ga",
+      "name": "去除孕周自适应双分支权重调制",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_ga"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_ga_fold5",
+      "report_group": "no_ga",
+      "name": "去除孕周自适应双分支权重调制",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_ga"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_tissue_reg_fold1",
+      "report_group": "no_tissue_reg",
+      "name": "去除多组织分区域自适应形变场正则化",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_tissue_reg_fold2",
+      "report_group": "no_tissue_reg",
+      "name": "去除多组织分区域自适应形变场正则化",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_tissue_reg_fold3",
+      "report_group": "no_tissue_reg",
+      "name": "去除多组织分区域自适应形变场正则化",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_tissue_reg_fold4",
+      "report_group": "no_tissue_reg",
+      "name": "去除多组织分区域自适应形变场正则化",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_tissue_reg_fold5",
+      "report_group": "no_tissue_reg",
+      "name": "去除多组织分区域自适应形变场正则化",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_tissue_reg"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_curriculum_fold1",
+      "report_group": "no_curriculum",
+      "name": "去除组织引导动态掩膜课程学习",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_curriculum_fold2",
+      "report_group": "no_curriculum",
+      "name": "去除组织引导动态掩膜课程学习",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_curriculum_fold3",
+      "report_group": "no_curriculum",
+      "name": "去除组织引导动态掩膜课程学习",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_curriculum_fold4",
+      "report_group": "no_curriculum",
+      "name": "去除组织引导动态掩膜课程学习",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_curriculum_fold5",
+      "report_group": "no_curriculum",
+      "name": "去除组织引导动态掩膜课程学习",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_curriculum"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_trusted_aug_fold1",
+      "report_group": "no_trusted_augmentation",
+      "name": "去除孕周—组织约束可信形变少样本增广",
+      "skip_pretraining": true,
+      "reuse_pretraining_checkpoint": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold1_seed42/pretraining/checkpoints/best.pth",
+      "overrides": {
+        "data.split.kfold.fold": 1,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_trusted_aug_fold2",
+      "report_group": "no_trusted_augmentation",
+      "name": "去除孕周—组织约束可信形变少样本增广",
+      "skip_pretraining": true,
+      "reuse_pretraining_checkpoint": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold2_seed42/pretraining/checkpoints/best.pth",
+      "overrides": {
+        "data.split.kfold.fold": 2,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_trusted_aug_fold3",
+      "report_group": "no_trusted_augmentation",
+      "name": "去除孕周—组织约束可信形变少样本增广",
+      "skip_pretraining": true,
+      "reuse_pretraining_checkpoint": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold3_seed42/pretraining/checkpoints/best.pth",
+      "overrides": {
+        "data.split.kfold.fold": 3,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_trusted_aug_fold4",
+      "report_group": "no_trusted_augmentation",
+      "name": "去除孕周—组织约束可信形变少样本增广",
+      "skip_pretraining": true,
+      "reuse_pretraining_checkpoint": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold4_seed42/pretraining/checkpoints/best.pth",
+      "overrides": {
+        "data.split.kfold.fold": 4,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_no_trusted_aug_fold5",
+      "report_group": "no_trusted_augmentation",
+      "name": "去除孕周—组织约束可信形变少样本增广",
+      "skip_pretraining": true,
+      "reuse_pretraining_checkpoint": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold5_seed42/pretraining/checkpoints/best.pth",
+      "overrides": {
+        "data.split.kfold.fold": 5,
+        "experiment.active": "innovation1",
+        "experiment.ablations": [
+          "i1_no_trusted_augmentation"
+        ]
+      }
+    },
+    {
+      "id": "i1_ablation_full_fold1",
+      "report_group": "full_abcd",
+      "name": "完整主创新点一（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold1_seed42",
+      "overrides": {
+        "data.split.kfold.fold": 1
+      }
+    },
+    {
+      "id": "i1_ablation_full_fold2",
+      "report_group": "full_abcd",
+      "name": "完整主创新点一（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold2_seed42",
+      "overrides": {
+        "data.split.kfold.fold": 2
+      }
+    },
+    {
+      "id": "i1_ablation_full_fold3",
+      "report_group": "full_abcd",
+      "name": "完整主创新点一（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold3_seed42",
+      "overrides": {
+        "data.split.kfold.fold": 3
+      }
+    },
+    {
+      "id": "i1_ablation_full_fold4",
+      "report_group": "full_abcd",
+      "name": "完整主创新点一（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold4_seed42",
+      "overrides": {
+        "data.split.kfold.fold": 4
+      }
+    },
+    {
+      "id": "i1_ablation_full_fold5",
+      "report_group": "full_abcd",
+      "name": "完整主创新点一（A+B+C+D）",
+      "execute": false,
+      "reference_run_dir": "outputs/reproduction/innovation1_final_5fold/i1_final_5fold_fold5_seed42",
+      "overrides": {
+        "data.split.kfold.fold": 5
+      }
+    }
+  ]
+}
