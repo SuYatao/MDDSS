@@ -48,9 +48,8 @@ data/CRL_FetalBrainAtlas_2017v3_preprocessed/
 data/splits/feta_kfold_k5_fold{1..5}.json
 ```
 
-Keep existing splits. If missing, the loader creates them from the input manifest.
-Verify the case list before comparing results. Each fold uses 48 training, 16 validation
-and 16 test subjects with seed 42. Self-supervised training uses an empty label path.
+Keep existing splits. If missing, the loader creates them from the input manifest.Each fold uses 48 training, 16 validation
+and 16 test subjects with seed 42.
 
 For the three adapted comparisons, place the source repositories in the root with
 their LICENSE files. See [source checksums](models/baselines/SOURCES.sha256).
@@ -85,9 +84,7 @@ python -m experiments.parallel_runner --config configs/runtime/parallel_innovati
 ```
 
 The first command schedules 5 MDDSS runs and the second schedules 35 ablation and
-35 comparison runs. Shared rows in Tables 2 and 3 reference the same results.
-The original MoCo pretraining configuration uses batch size 2. MDDSS uses 1.
-New runs go to `outputs/reproduction/`. Keep `outputs/formal/` for historical evidence.
+35 comparison runs. The original MoCo pretraining configuration uses batch size 2. MDDSS uses 1.
 
 ## 4. Statistics
 
@@ -97,13 +94,7 @@ After all 75 runs finish, compute statistics on the new results.
 python -m experiments.aggregate_results --root outputs/reproduction --out outputs/reproduction/v1_statistics.json
 ```
 
-For a local copy with archived per-case results, use `python -m experiments.aggregate_results`.
-This reads `outputs/formal/` and writes `outputs/v1_statistics.json`.
-The historical five-fold mean Dice is 74.82% with sample SD 3.49 percentage points.
-HD95 is 3.19 ± 0.56 mm and ASSD is 1.16 ± 0.20 mm.
-
 The analysis pairs the same 80 subjects and reports Friedman tests and two-sided
 Wilcoxon signed-rank tests. Holm adjustment is computed separately per metric.
 The four leave-one-module-out tests appear under `leave_one_out_holm`. The larger
-family of seven ablation comparisons appears under `holm_p`. Tissue distances use
-finite values within each fold and report the number of valid observations.
+family of seven ablation comparisons appears under `holm_p`.
